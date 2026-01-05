@@ -39,33 +39,42 @@ Fresh Cart is a modern **Angular e-commerce application** built using **Angular 
 ## 📁 Project Architecture
 
 The project follows a **feature-based structure**:
-
 app/
 ├── core/
-│ ├── auth/ # Authentication (login, register)
-│ ├── guards/ # Route guards
-│ ├── interceptors/ # Auth, error, loading interceptors
-│ ├── layouts/ # Auth & main layouts
-│ ├── models/
-│ └── services/
+│   ├── auth/                 # Authentication (login, register)
+│   ├── guards/               # Route guards
+│   ├── interceptors/         # Auth, error, loading interceptors
+│   ├── layouts/              # Auth & main layouts
+│   ├── models/
+│   └── services/
 │
 ├── features/
-│ ├── brand/
-│ ├── cart/
-│ ├── category/
-│ ├── home/
-│ ├── order/
-│ └── product/
+│   ├── brand/
+│   ├── cart/
+│   ├── category/
+│   ├── home/
+│   ├── order/
+│   └── product/
 │
 ├── shared/
-│ ├── components/ # Navbar, validation messages
-│ ├── pipes/ # Search & stock pipes
-│ ├── utils/ # Custom validators
-│ └── services/
+│   ├── components/           # Navbar, validation messages
+│   ├── pipes/                # Search & stock pipes
+│   ├── utils/                # Custom validators
+│   └── services/
 │
-├── app.routes.ts # Application routes
-├── app.config.ts # App configuration
-├── app.ts # Root component
+├── app.routes.ts             # Application routes
+├── app.config.ts             # App configuration
+└── app.ts                    # Root component
+
+
+---
+
+### Structure Overview
+
+- **core/** → Application-wide logic (authentication, guards, interceptors)
+- **features/** → Business domains (products, cart, orders, etc.)
+- **shared/** → Reusable components, pipes, and utilities
+- **Standalone Angular setup** → No NgModules, cleaner and modern architecture
 
 ## Development server
 
