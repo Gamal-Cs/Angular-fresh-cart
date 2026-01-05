@@ -39,6 +39,11 @@ Fresh Cart is a modern **Angular e-commerce application** built using **Angular 
 ## 📁 Project Architecture
 
 The project follows a **feature-based structure**:
+## 📁 Project Architecture
+
+The project follows a **feature-based structure** with a clear separation of concerns.
+
+```text
 app/
 ├── core/
 │   ├── auth/                 # Authentication (login, register)
@@ -65,7 +70,6 @@ app/
 ├── app.routes.ts             # Application routes
 ├── app.config.ts             # App configuration
 └── app.ts                    # Root component
-
 
 ---
 
