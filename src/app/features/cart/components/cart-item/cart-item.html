@@ -1,0 +1,27 @@
+<div class="grid grid-cols-12 my-2 gap-4 border-b pb-4 border-gray-200 py-3">
+  <div class="col-span-1"><img [src]="product.product.imageCover" class="w-full" alt="" /></div>
+  <div class="col-span-10 flex justify-between">
+    <div class="my-auto">
+      <h4 class="font-bold">{{ product.product.title }}</h4>
+      <span class="text-main block my-4">Price: {{ product.price }}</span>
+      <button class="cursor-pointer" (click)="onRemove()">
+        <i class="fa fa-trash-can text-main"></i>Remove
+      </button>
+    </div>
+    <div>
+      <button
+        (click)="onQyt(product.count + 1)"
+        class="border border-main px-3 py-2 rounded hover:text-white hover:bg-main transition duration-300 cursor-pointer"
+      >
+        +
+      </button>
+      <span class="mx-3">{{ product.count }}</span>
+      <button
+        (click)="onQyt(product.count - 1)"
+        class="border border-main px-3 py-2 rounded hover:text-white hover:bg-main transition duration-300 cursor-pointer"
+      >
+        -
+      </button>
+    </div>
+  </div>
+</div>

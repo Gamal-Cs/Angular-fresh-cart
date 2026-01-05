@@ -1,0 +1,16 @@
+<div
+  class="group hover:border hover:cursor-pointer hover:border-main rounded-2xl p-3 hover:shadow-main"
+>
+  <div [routerLink]="['/product-details', product._id]">
+    <img [src]="product.imageCover" alt="" class="w-full" />
+    <h5 class="text-main">{{ product.category.name }}</h5>
+    <h4 class="font-bold line-clamp-1">{{ product.title | titlecase }}</h4>
+    <div class="flex justify-between my-5">
+      <span>{{ product.price | currency : 'GBP' }}</span>
+      <span><i class="fa-solid fa-star text-rating"></i> {{ product.ratingsAverage }}</span>
+    </div>
+    <p>{{ product.createdAt | date : 'short' }}</p>
+    <p class="text-red-500">{{ product.quantity | stockStatus : 60 }}</p>
+  </div>
+  <button class="main-btn" (click)="onAddToCart()">Add To Cart</button>
+</div>

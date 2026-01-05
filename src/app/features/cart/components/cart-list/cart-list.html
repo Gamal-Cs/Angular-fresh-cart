@@ -1,0 +1,46 @@
+@if(cartDetails.numOfCartItems > 0){ @if (isLoaded) {
+<section class="container max-w-7xl mx-auto shadow p-10 bg-light my-18">
+  <div class="flex justify-between">
+    <div>
+      <h1 class="my-3 text-3xl font-bold">Shop Cart:</h1>
+
+      <p class="text-main font-bold my-1">
+        Total Cart Price : {{ cartDetails.data.totalCartPrice }}
+      </p>
+    </div>
+    <div>
+      <button class="bg-red-900 text-white p-3 rounded cursor-pointer" (click)="clearCart()">
+        Clear
+      </button>
+    </div>
+  </div>
+  @for (item of cartDetails.data.products; track $index) {
+  <app-cart-item
+    (deleteProduct)="handleDelete($event)"
+    (updateQuantity)="handleUpdateQyt($event.productId, $event.newCount)"
+    [product]="item"
+  />
+  }
+
+  <div class="flex justify-between mb-7">
+    <button class="main-btn opacity-100 w-auto" routerLink="/product">Continue Shopping</button>
+
+    <button
+      class="main-btn opacity-100 w-auto flex items-center gap-2 bg-black"
+      [routerLink]="['/checkout', cartDetails.cartId]"
+    >
+      Go to checkout
+      <span>{{ cartDetails.data.totalCartPrice }} EGP</span>
+    </button>
+  </div>
+</section>
+} @else {
+<h1 class="text-2xl text-center font-bold text-main m-auto">Loading...</h1>
+} } @else {
+<section class="container max-w-7xl mx-auto shadow p-10 bg-light my-18">
+  <h1 class="text-2xl text-center font-bold text-main m-auto">Your cart is empty</h1>
+  <div class="flex justify-center mt-10">
+    <button class="main-btn opacity-100 w-auto mb-10" routerLink="/product">Shop Now</button>
+  </div>
+</section>
+}

@@ -1,6 +1,71 @@
-# Freshcart
+# Fresh Cart 🛒
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+
+Fresh Cart is a modern **Angular e-commerce application** built using **Angular Standalone Components**, **Tailwind CSS**, and **Toaster notifications**. The project follows a **feature-based architecture** with clear separation of concerns, making it scalable and maintainable.
+
+---
+
+## 🚀 Features
+
+- User Authentication (Login / Register / Logout)
+- JWT-based authorization
+- Route Guards (Auth & Access Control)
+- Product listing & details
+- Categories & Brands
+- Shopping Cart management
+- Checkout & Orders
+- Global loading indicator
+- Error handling with interceptors
+- Toast notifications for user feedback
+- Responsive UI using Tailwind CSS
+- Reusable shared components & pipes
+
+---
+
+## 🛠️ Tech Stack
+
+- **Angular (Standalone API)**
+- **TypeScript**
+- **Tailwind CSS**
+- **Angular Router**
+- **RxJS**
+- **JWT Authentication**
+- **Toaster Notifications**
+- **RESTful APIs**
+
+---
+
+## 📁 Project Architecture
+
+The project follows a **feature-based structure**:
+
+app/
+├── core/
+│ ├── auth/ # Authentication (login, register)
+│ ├── guards/ # Route guards
+│ ├── interceptors/ # Auth, error, loading interceptors
+│ ├── layouts/ # Auth & main layouts
+│ ├── models/
+│ └── services/
+│
+├── features/
+│ ├── brand/
+│ ├── cart/
+│ ├── category/
+│ ├── home/
+│ ├── order/
+│ └── product/
+│
+├── shared/
+│ ├── components/ # Navbar, validation messages
+│ ├── pipes/ # Search & stock pipes
+│ ├── utils/ # Custom validators
+│ └── services/
+│
+├── app.routes.ts # Application routes
+├── app.config.ts # App configuration
+├── app.ts # Root component
 
 ## Development server
 
@@ -12,48 +77,31 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🎨 Styling
 
-```bash
-ng generate component component-name
-```
+- **Tailwind CSS** is used for all UI styling
+- Utility-first approach for fast and consistent design
+- Fully responsive layout
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Global styles are defined in:
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## 🔔 Notifications
 
-To build the project run:
+- **Toaster service** is used for:
+  - Success messages
+  - Error alerts
+  - User feedback (cart, auth, orders)
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## ⚙️ Installation & Setup
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### 1. Clone the repository
 
 ```bash
-ng test
+git clone https://github.com/your-username/fresh-cart-angular.git
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

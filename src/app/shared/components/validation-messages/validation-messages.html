@@ -1,0 +1,38 @@
+@if (controls?.errors && controls?.touched) {
+<div class="bg-red-100 my-3 text-red-700 p-3 mb-5 rounded-lg">
+  <ul>
+    @if (controls?.getError('required')) {
+    <li>this field is required</li>
+    } @if (controls?.getError('minlength')) {
+    <li>this field must be at least 2 characters</li>
+    } @if (controls?.getError('maxlength')) {
+    <li>this field must be at most 8 characters</li>
+    } @if (controls?.getError('email')) {
+    <li>email must be valid</li>
+    } @if (controls?.getError('pattern')) {
+    <li>password must contain at least 8 characters</li>
+    <li>At least one letter</li>
+    <li>At least one digit</li>
+    <li>At least one special character</li>
+    }
+  </ul>
+</div>
+}
+
+<!-- Password mismatch -->
+@if ( controls?.parent?.errors?.['passwordsMismatch'] && controls?.touched &&
+controls?.parent?.get('password')?.touched && controls?.parent?.get('rePassword')?.touched ) {
+<div class="bg-red-100 my-3 text-red-700 p-3 mb-5 rounded-lg">
+  <ul>
+    <li>Passwords do not match</li>
+  </ul>
+</div>
+} @if ( controls?.parent?.errors?.['noSpace'] && controls?.touched &&
+controls?.parent?.get('password')?.touched && controls?.parent?.get('rePassword')?.touched &&
+controls?.parent?.get('name')?.touched && controls?.parent?.get('email')?.touched ) {
+<div class="bg-red-100 my-3 text-red-700 p-3 mb-5 rounded-lg">
+  <ul>
+    <li>space is not allowed.</li>
+  </ul>
+</div>
+}

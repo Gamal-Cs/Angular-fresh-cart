@@ -1,0 +1,13 @@
+.upBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #f26294;
+  color: #fff;
+  scale: calc(1.5);
+}
+
+.upBtn:hover {
+  background-color: #d91459;
+  cursor: pointer;
+}
